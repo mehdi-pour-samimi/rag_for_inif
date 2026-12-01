@@ -1,10 +1,23 @@
-langchain
-langchain-core
-langchain-community
-langchain-groq
-langchain-huggingface
+Core
+
+pandas python-dotenv
+
+LangChain
+
+langchain langchain-core langchain-community langchain-huggingface langchain-openrouter
+
+Embeddings
+
 sentence-transformers
+
+Vector Database
+
 faiss-cpu
-pandas
-python-dotenv
-langchain-openrouter
+
+RAG Evaluation
+
+ragas datasets
+
+OpenRouter evaluation client
+
+openai
