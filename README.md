@@ -1,4 +1,4 @@
-🚀 CSV-Based RAG Chatbot with FAISS & Ragas Evaluation
+# 🚀 CSV-Based RAG Chatbot with FAISS & Ragas Evaluation
 A Retrieval-Augmented Generation (RAG) System Powered by HuggingFace, FAISS, LangChain, and OpenRouter
 
 <p align="center">
@@ -7,7 +7,7 @@ A Retrieval-Augmented Generation (RAG) System Powered by HuggingFace, FAISS, Lan
 
 </p>
 
-📌 Overview
+# 📌 Overview
 
 This project implements a Retrieval-Augmented Generation (RAG) chatbot that uses CSV files as its knowledge base to provide context-aware and relevant answers to user questions.
 
@@ -17,7 +17,7 @@ It uses HuggingFace embeddings for semantic representation, FAISS for efficient 
 
 Additionally, the project includes an evaluation pipeline powered by Ragas to assess retrieval quality and answer generation performance using established RAG evaluation metrics.
 
-✨ Key Features
+# ✨ Key Features
 📂 CSV-Based Knowledge Base: Load and process structured knowledge directly from CSV files.
 🧠 Semantic Search: Generate text embeddings using HuggingFace models.
 ⚡ Efficient Retrieval: Store and search vector embeddings using FAISS.
@@ -38,7 +38,7 @@ Running the RAG Chatbot
 RAG Evaluation with Ragas
 Understanding Evaluation Metrics
 Possible Improvements
-🏗️ Project Overview
+# 🏗️ Project Overview
 
 The project follows a standard RAG architecture consisting of two main stages:
 
@@ -46,7 +46,7 @@ The project follows a standard RAG architecture consisting of two main stages:
 
 2. Retrieval and Generation: When a user submits a question, the system retrieves the most relevant documents and passes them as context to an LLM to generate an answer.
 
-🔄 System Architecture
+# 🔄 System Architecture
 RAG Pipeline
 text
                  KNOWLEDGE BASE
@@ -117,7 +117,7 @@ text
                                   v
                      rag_evaluation_results.csv
 
-🛠️ Technologies Used
+# 🛠️ Technologies Used
 Technology	Purpose
 Python	Main programming language
 Pandas	CSV data processing
@@ -129,7 +129,7 @@ OpenRouter	LLM API provider
 Ragas	RAG evaluation framework
 Datasets	Evaluation dataset preparation
 OpenAI SDK	API client for OpenRouter integration
-📁 Project Structure
+# 📁 Project Structure
 text
 rag-project/
 │
@@ -148,7 +148,7 @@ rag-project/
 ├── requirements.txt
 └── README.md
 
-File Descriptions
+# File Descriptions
 File / Directory	Description
 knowledge.csv	Main knowledge base containing questions and answers.
 evaluation.csv	Evaluation dataset containing test questions and reference answers.
@@ -166,7 +166,7 @@ Before getting started, make sure you have:
 Python 3.10 or newer (check compatibility with your installed package versions).
 An OpenRouter API key.
 An active internet connection for API calls and downloading the embedding model.
-🚀 Installation
+# 🚀 Installation
 Step 1: Clone the Repository
 bash
 git clone https://github.com/mehdi-pour-samimi/rag_for_inif.git
@@ -178,7 +178,7 @@ bash
 python -m venv venv
 
 
-Activate the environment:
+## Activate the environment:
 
 Windows:
 
@@ -214,7 +214,7 @@ To generate or update the requirements file:
 bash
 pip freeze > requirements.txt
 
-🔐 Environment Configuration
+# 🔐 Environment Configuration
 
 Create a .env file in the root directory of the project.
 
@@ -242,13 +242,13 @@ faiss_index/
 
 Important: Never commit your API keys or other sensitive credentials to GitHub.
 
-📚 Knowledge Base Preparation
+# 📚 Knowledge Base Preparation
 
 The chatbot uses a CSV file as its primary knowledge source.
 
 Each row represents an individual knowledge item. The application converts CSV rows into LangChain documents containing relevant information, such as category, question, and answer.
 
-Example structure:
+# Example structure:
 
 category,question,answer
 میز خدمت و پذیرش,شرکت‌های غیردانش‌بنیان از چه خدماتی می‌توانند استفاده کنند؟,پاسخ: صندوق نوآوری و شکوفایی بر اساس اسناد بالادستی به صورت مستقیم صرفاً امکان ارائه خدمات به شرکت‌های دانش‌بنیان را دارد. حمایت از شرکت‌های غیردانش‌بنیان (از جمله شرکت‌های فناور، خلاق و ...) از مسیرهای زیر امکان‌پذیر است: 1. دریافت خدمات از صندوق‌های پژوهش و فناوری (لیست صندوق‌های پژوهش و فناوری در سایت www.rtfunds.ir ) 2. استفاده از مدل هم‌سرمایه‌گذاری صندوق نوآوری (مشارکت غیر مستقیم) از طریق صندوق‌های پژوهش و فناوری دانش‌بنیان 3‌ استفاده از خدمت فروش اقساطی (لیزینگ / استصناع ی اسفارش ساخت) به عنوان خریدار محصول دانش‌بنیان 4. حضور رایگان در رویدادهای تبادل فناوری که توسط صندوق نوآوری برگزار می‌شود.
@@ -257,7 +257,7 @@ category,question,answer
 
 The CSV structure should match the columns expected by main.py.
 
-🤖 Running the RAG Chatbot
+# 🤖 Running the RAG Chatbot
 
 Start the application by executing:
 
@@ -276,7 +276,7 @@ Retrieves the three most similar documents for each user question.
 Constructs a RAG prompt using the retrieved context.
 Sends the prompt to an LLM through OpenRouter.
 Generates and displays the final answer.
-🔎 Retrieval Configuration
+# 🔎 Retrieval Configuration
 
 The current implementation retrieves the three most relevant documents:
 
@@ -291,7 +291,7 @@ The k=3 parameter specifies the number of documents returned by the similarity s
 
 You can experiment with different values of k to investigate how retrieval configuration affects answer quality.
 
-📊 RAG Evaluation with Ragas
+# 📊 RAG Evaluation with Ragas
 
 Evaluating a RAG system is essential for understanding how effectively it retrieves relevant information and generates accurate answers.
 
@@ -338,7 +338,7 @@ Ragas uses an LLM as an evaluator (LLM-as-a-Judge) to assess generated answers a
 
 The evaluation model can be different from the model used by the chatbot.
 
-Example configuration using OpenRouter:
+# Example configuration using OpenRouter:
 
 python
 import os
@@ -459,7 +459,7 @@ Generates an answer using the configured LLM.
 Calculates the four Ragas evaluation metrics.
 Calculates average metric scores.
 Exports individual evaluation results to a CSV file.
-📈 Understanding Evaluation Metrics
+# 📈 Understanding Evaluation Metrics
 
 All four evaluation metrics generally range from 0 to 1, where a higher score indicates better performance for the corresponding metric.
 
@@ -534,7 +534,7 @@ Conversation Memory: Add conversational context to support multi-turn interactio
 User Interface: Build a web interface using Streamlit or Gradio.
 Performance Optimization: Cache embeddings and reuse persisted FAISS indexes.
 Expanded Evaluation: Compare different embedding models, retrieval configurations, and LLMs using Ragas.
-🎯 Project Goals
+# 🎯 Project Goals
 
 The main goals of this project are:
 
