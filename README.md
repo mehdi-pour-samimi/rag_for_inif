@@ -1,69 +1,135 @@
-CSV-Based RAG Chatbot with FAISS and Ragas Evaluation
+🚀 CSV-Based RAG Chatbot with FAISS & Ragas Evaluation
+A Retrieval-Augmented Generation (RAG) System Powered by HuggingFace, FAISS, LangChain, and OpenRouter
 
-A Retrieval-Augmented Generation (RAG) chatbot that uses CSV data as its knowledge base, HuggingFace embeddings for semantic search, FAISS for vector storage, and OpenRouter for LLM-powered answers.
+<p align="center">
 
-The project also includes an evaluation pipeline using Ragas to measure retrieval quality and answer generation performance.
+!Python !LangChain !FAISS !HuggingFace !Ragas !License
 
-1. Project Overview
+</p>
 
-This project implements a simple RAG architecture:
+📌 Overview
 
-Load knowledge from a CSV file.
-Convert CSV rows into LangChain documents.
-Generate embeddings using HuggingFace.
-Store embeddings in a FAISS vector database.
-Retrieve relevant documents based on user questions.
-Generate answers using an LLM through OpenRouter.
-Evaluate the RAG pipeline using Ragas.
-Architecture
+This project implements a Retrieval-Augmented Generation (RAG) chatbot that uses CSV files as its knowledge base to provide context-aware and relevant answers to user questions.
+
+The system combines semantic search with Large Language Models (LLMs) to retrieve relevant information from structured data before generating responses.
+
+It uses HuggingFace embeddings for semantic representation, FAISS for efficient vector similarity search, and OpenRouter to access LLMs for answer generation.
+
+Additionally, the project includes an evaluation pipeline powered by Ragas to assess retrieval quality and answer generation performance using established RAG evaluation metrics.
+
+✨ Key Features
+📂 CSV-Based Knowledge Base: Load and process structured knowledge directly from CSV files.
+🧠 Semantic Search: Generate text embeddings using HuggingFace models.
+⚡ Efficient Retrieval: Store and search vector embeddings using FAISS.
+🤖 LLM-Powered Responses: Generate context-aware answers through OpenRouter.
+📊 RAG Evaluation: Evaluate retrieval and generation quality using Ragas.
+💾 Local Vector Storage: Persist the FAISS index locally.
+📈 Evaluation Reports: Export evaluation metrics and results to CSV.
+📑 Table of Contents
+Project Overview
+System Architecture
+Technologies Used
+Project Structure
+Requirements
+Installation
+Environment Configuration
+Knowledge Base Preparation
+Running the RAG Chatbot
+RAG Evaluation with Ragas
+Understanding Evaluation Metrics
+Possible Improvements
+🏗️ Project Overview
+
+The project follows a standard RAG architecture consisting of two main stages:
+
+1. Indexing: Knowledge is loaded from a CSV file, transformed into LangChain documents, converted into embeddings, and stored in a FAISS vector database.
+
+2. Retrieval and Generation: When a user submits a question, the system retrieves the most relevant documents and passes them as context to an LLM to generate an answer.
+
+🔄 System Architecture
+RAG Pipeline
 text
-                knowledge.csv
-                     |
-                     v
-              Load CSV Data
-                     |
-                     v
-             Create Documents
-                     |
-                     v
-          HuggingFace Embeddings
-                     |
-                     v
-               FAISS Index
-                     |
-                     |
-User Question ------+
-       |
-       v
-Similarity Search (Top 3)
-       |
-       v
-Retrieved Documents
-       |
-       v
-    RAG Prompt
-       |
-       v
-  OpenRouter LLM
-       |
-       v
-  Generated Answer
-       |
-       v
-  User Response
+                 KNOWLEDGE BASE
+                   knowledge.csv
+                        |
+                        v
+                  Load CSV Data
+                        |
+                        v
+                Create Documents
+                        |
+                        v
+              HuggingFace Embeddings
+                        |
+                        v
+                   FAISS Index
+                        |
+                        |
+                        v
+                 USER QUESTION
+                        |
+                        v
+                Similarity Search
+                     (Top 3)
+                        |
+                        v
+                Retrieved Documents
+                        |
+                        v
+                    RAG Prompt
+                        |
+                        v
+                  OpenRouter LLM
+                        |
+                        v
+                 Generated Answer
+                        |
+                        v
+                   USER RESPONSE
 
-2. Technologies Used
+Evaluation Pipeline
+text
+                evaluation.csv
+                      |
+                      v
+              Load Test Questions
+                      |
+                      v
+              Execute RAG Pipeline
+                      |
+                      v
+             Retrieve Relevant Context
+                      |
+                      v
+                Generate Answers
+                      |
+                      v
+                Ragas Evaluation
+                      |
+          +-----------+-----------+
+          |           |           |
+          v           v           v
+      Faithfulness  Relevancy  Context Metrics
+                                  |
+                                  v
+                         Evaluation Results
+                                  |
+                                  v
+                     rag_evaluation_results.csv
+
+🛠️ Technologies Used
 Technology	Purpose
 Python	Main programming language
 Pandas	CSV data processing
 LangChain	RAG pipeline orchestration
-HuggingFace	Text embeddings
-all-MiniLM-L6-v2	Embedding model
-FAISS	Vector database
+HuggingFace	Text embedding generation
+all-MiniLM-L6-v2	Sentence embedding model
+FAISS	Vector database and similarity search
 OpenRouter	LLM API provider
-Ragas	RAG evaluation
+Ragas	RAG evaluation framework
 Datasets	Evaluation dataset preparation
-3. Project Structure
+OpenAI SDK	API client for OpenRouter integration
+📁 Project Structure
 text
 rag-project/
 │
@@ -79,32 +145,40 @@ rag-project/
 │
 ├── .env
 ├── .gitignore
+├── requirements.txt
 └── README.md
 
-Files Description
-knowledge.csv: Main knowledge base containing questions and answers.
-evaluation.csv: Test dataset containing evaluation questions and reference answers.
-main.py: Main RAG chatbot application.
-evaluate_rag.py: Evaluation script using Ragas.
-faiss_index/: Locally saved FAISS vector database.
-rag_evaluation_results.csv: Evaluation results and metric scores.
-.env: Environment variables and API credentials.
-4. Requirements
+File Descriptions
+File / Directory	Description
+knowledge.csv	Main knowledge base containing questions and answers.
+evaluation.csv	Evaluation dataset containing test questions and reference answers.
+main.py	Main RAG chatbot application.
+evaluate_rag.py	Evaluation script using Ragas.
+faiss_index/	Locally persisted FAISS vector database.
+rag_evaluation_results.csv	Exported evaluation results and metric scores.
+.env	Environment variables and API credentials.
+.gitignore	Files and directories excluded from Git.
+requirements.txt	Python project dependencies.
+⚙️ Requirements
+
+Before getting started, make sure you have:
+
 Python 3.10 or newer (check compatibility with your installed package versions).
 An OpenRouter API key.
-Internet connection for API calls and downloading the embedding model.
-5. Installation
-Step 1: Clone the repository
+An active internet connection for API calls and downloading the embedding model.
+🚀 Installation
+Step 1: Clone the Repository
 bash
-git clone https://github.com/mehdi-pour-samimi/rag_for_inif
-cd rag-project
+git clone https://github.com/mehdi-pour-samimi/rag_for_inif.git
 
-Step 2: Create a virtual environment
+cd rag_for_inif
+
+Step 2: Create a Virtual Environment
 bash
 python -m venv venv
 
 
-Activate it.
+Activate the environment:
 
 Windows:
 
@@ -117,7 +191,7 @@ Linux / macOS:
 bash
 source venv/bin/activate
 
-Step 3: Install dependencies
+Step 3: Install Dependencies
 bash
 pip install pandas python-dotenv
 pip install langchain langchain-core
@@ -129,48 +203,63 @@ pip install faiss-cpu
 pip install ragas datasets openai
 
 
-It is recommended to save your installed dependencies:
-
-bash
-pip freeze > requirements.txt
-
-
-For future installations:
+Alternatively, install all dependencies from the requirements file:
 
 bash
 pip install -r requirements.txt
 
-6. Configure Environment Variables
 
-Create a .env file in the project root:
+To generate or update the requirements file:
+
+bash
+pip freeze > requirements.txt
+
+🔐 Environment Configuration
+
+Create a .env file in the root directory of the project.
+
+Add your OpenRouter API key:
 
 env
 OPENROUTER_API_KEY=your_openrouter_api_key
 
 
-Get an API key from:
+You can obtain an API key from:
 
-https://openrouter.ai/
+🔗 https://openrouter.ai/
 
-Add the following to .gitignore:
+Configure .gitignore
+
+Make sure sensitive information and unnecessary files are excluded from version control.
 
 gitignore
 .env
 venv/
 __pycache__/
 *.pyc
-
-7. Prepare the Knowledge Base
-
+faiss_index/
 
 
-Each row represents a knowledge item.
+Important: Never commit your API keys or other sensitive credentials to GitHub.
 
-The application converts every row into a document containing its category, question, and answer.
+📚 Knowledge Base Preparation
 
-8. Run the RAG Application
+The chatbot uses a CSV file as its primary knowledge source.
 
-Run:
+Each row represents an individual knowledge item. The application converts CSV rows into LangChain documents containing relevant information, such as category, question, and answer.
+
+Example structure:
+
+category,question,answer
+میز خدمت و پذیرش,شرکت‌های غیردانش‌بنیان از چه خدماتی می‌توانند استفاده کنند؟,پاسخ: صندوق نوآوری و شکوفایی بر اساس اسناد بالادستی به صورت مستقیم صرفاً امکان ارائه خدمات به شرکت‌های دانش‌بنیان را دارد. حمایت از شرکت‌های غیردانش‌بنیان (از جمله شرکت‌های فناور، خلاق و ...) از مسیرهای زیر امکان‌پذیر است: 1. دریافت خدمات از صندوق‌های پژوهش و فناوری (لیست صندوق‌های پژوهش و فناوری در سایت www.rtfunds.ir ) 2. استفاده از مدل هم‌سرمایه‌گذاری صندوق نوآوری (مشارکت غیر مستقیم) از طریق صندوق‌های پژوهش و فناوری دانش‌بنیان 3‌ استفاده از خدمت فروش اقساطی (لیزینگ / استصناع ی اسفارش ساخت) به عنوان خریدار محصول دانش‌بنیان 4. حضور رایگان در رویدادهای تبادل فناوری که توسط صندوق نوآوری برگزار می‌شود.
+میز خدمت و پذیرش,سقف میزان تسهیلات برای شرکت‌های دانش‌بنیان بر چه اساسی تعیین می‌شود؟,"پاسخ: میزان تسهیلات قابل ارائه به شرکت‌های دانش‌بنیان بر اساس طرح پیشنهادی, ظرفیت فنی, بازار، اقتصادی و مالی-اعتباری شرکت‌ها تعیین می‌گردد و نوع دانش‌بنیانی شرکت محدودیتی را ایجاد نمی‌کند."
+میز خدمت و پذیرش,شركت دانش بنيان به چه شركتی گفته می شود؟,پاسخ: شرکت‌هایی که توسط کارگروه ارزیابی و تشخیص صلاحیت شرکت‌های دانش‌بنیان معاونت علمی و فناوری ریاست جمهوری ارزیابی و بر اساس «آئين‌نامه تشخيص شركت‌ها و موسسات دانش‌بنيان»، شاخص‌های عمومی و اختصاصی آئین نامه را احراز نمايند. استقرار شرکت در پارک‌های علم و فناوری یا مراکز رشد به معنی دانش‌بنیان بودن شرکت نیست.
+
+The CSV structure should match the columns expected by main.py.
+
+🤖 Running the RAG Chatbot
+
+Start the application by executing:
 
 bash
 python main.py
@@ -178,22 +267,18 @@ python main.py
 
 The application performs the following operations:
 
-Loads the CSV file.
-Creates LangChain documents.
+Loads the knowledge base from knowledge.csv.
+Converts CSV rows into LangChain documents.
 Generates embeddings using all-MiniLM-L6-v2.
 Creates a FAISS vector database.
-Saves the database locally.
+Saves the vector database locally.
 Retrieves the three most similar documents for each user question.
-Sends the retrieved context to the LLM.
-Displays the generated answer.
-Example Interaction
-text
+Constructs a RAG prompt using the retrieved context.
+Sends the prompt to an LLM through OpenRouter.
+Generates and displays the final answer.
+🔎 Retrieval Configuration
 
-----------------------------------------------
-
-Retrieval Configuration
-
-The current application uses:
+The current implementation retrieves the three most relevant documents:
 
 python
 results = vectorstore.similarity_search(
@@ -202,30 +287,33 @@ results = vectorstore.similarity_search(
 )
 
 
-The k=3 parameter means that the retriever returns the three most similar documents.
+The k=3 parameter specifies the number of documents returned by the similarity search.
 
-You can experiment with different values to investigate retrieval performance.
+You can experiment with different values of k to investigate how retrieval configuration affects answer quality.
 
-9. RAG Evaluation with Ragas
+📊 RAG Evaluation with Ragas
 
-Evaluation measures how well the RAG application retrieves information and generates answers.
+Evaluating a RAG system is essential for understanding how effectively it retrieves relevant information and generates accurate answers.
 
-The evaluation pipeline uses four metrics:
+This project uses Ragas to evaluate the chatbot across four important metrics:
 
 Metric	Description
-Faithfulness	Measures whether the generated answer is supported by retrieved context.
+Faithfulness	Measures whether the generated answer is supported by the retrieved context.
 Answer Relevancy	Measures whether the generated answer addresses the user's question.
 Context Precision	Measures whether relevant documents are ranked above irrelevant documents.
 Context Recall	Measures whether the retrieved context contains the information needed to answer the question.
+Step 1: Prepare the Evaluation Dataset
+
+Create an evaluation.csv file containing test questions and independently verified reference answers.
 
 
 Important: The reference column must contain independently verified correct answers.
 
-Do not use the generated chatbot answers as reference answers.
+Do not use chatbot-generated answers as reference answers.
 
-Include different types of questions:
+For a more reliable evaluation dataset, include different types of questions:
 
-Direct questions.
+Direct factual questions.
 Questions with different wording.
 Questions requiring multiple pieces of information.
 Questions whose answers are not present in the knowledge base.
@@ -234,11 +322,19 @@ Start with approximately 20 representative test questions and expand the dataset
 
 Step 2: Return Retrieved Contexts from the RAG Function
 
-The evaluation system needs access to the retrieved documents, not just the generated answer.
+The evaluation pipeline needs access to both the generated answer and the retrieved documents.
+
+Therefore, the RAG function should return:
+
+The original user question.
+The generated answer.
+The retrieved document contents.
+
+This allows Ragas to evaluate both retrieval and answer generation quality.
 
 Step 3: Configure the Evaluation LLM
 
-Ragas uses an LLM as a judge to evaluate the generated answers and retrieved documents.
+Ragas uses an LLM as an evaluator (LLM-as-a-Judge) to assess generated answers and retrieved documents.
 
 The evaluation model can be different from the model used by the chatbot.
 
@@ -296,9 +392,11 @@ context_recall = ContextRecall(
 
 Step 5: Run the Evaluation
 
-The evaluation script loads the test dataset, runs each question through the RAG application, and calculates the four metrics.
+The evaluation script loads the test dataset, runs each question through the RAG application, and calculates the four evaluation metrics.
 
-For the example implementation, the asynchronous scoring methods are:
+The asynchronous scoring methods used in this implementation are:
+
+Faithfulness
 
 python
 await faithfulness.ascore(
@@ -306,17 +404,29 @@ await faithfulness.ascore(
     retrieved_contexts=contexts
 )
 
+
+Answer Relevancy
+
+python
 await answer_relevancy.ascore(
     user_input=question,
     response=answer
 )
 
+
+Context Precision
+
+python
 await context_precision.ascore(
     user_input=question,
     retrieved_contexts=contexts,
     reference=reference
 )
 
+
+Context Recall
+
+python
 await context_recall.ascore(
     user_input=question,
     retrieved_contexts=contexts,
@@ -332,39 +442,39 @@ rag_evaluation_results.csv
 
 See evaluate_rag.py for the complete evaluation implementation.
 
-Step 6: Run Evaluation
+Step 6: Execute the Evaluation Pipeline
+
+Run:
+
 bash
 python evaluate_rag.py
 
 
-The script:
+The script performs the following operations:
 
 Loads evaluation.csv.
-Runs each question through the RAG pipeline.
-Retrieves the relevant documents.
-Generates an answer.
-Calculates the four evaluation metrics.
+Runs each test question through the RAG pipeline.
+Retrieves relevant documents.
+Generates an answer using the configured LLM.
+Calculates the four Ragas evaluation metrics.
 Calculates average metric scores.
-Exports the results to a CSV file.
-10. Understanding Evaluation Results
+Exports individual evaluation results to a CSV file.
+📈 Understanding Evaluation Metrics
 
-All four metrics generally range from 0 to 1.
+All four evaluation metrics generally range from 0 to 1, where a higher score indicates better performance for the corresponding metric.
 
-A score closer to 1 indicates better performance for that metric.
+Example Evaluation Results
 
-Example of hypothetical evaluation results:
+The following scores are hypothetical and are provided only to illustrate how evaluation results can be interpreted.
 
 Metric	Example Score
 Faithfulness	0.92
 Answer Relevancy	0.89
 Context Precision	0.58
 Context Recall	0.62
+1. Faithfulness
 
-These are illustrative scores, not actual project results.
-
-Faithfulness
-
-Measures whether the generated answer is supported by retrieved documents.
+Measures whether the generated answer is supported by the retrieved documents.
 
 A low score may indicate hallucinations or unsupported claims.
 
@@ -374,16 +484,70 @@ Improve the system prompt.
 Remove irrelevant retrieved documents.
 Provide clearer context.
 Instruct the LLM not to invent information.
-Answer Relevancy
+2. Answer Relevancy
 
-Measures whether the answer addresses the user's question.
+Measures whether the generated answer addresses the user's question.
 
-A low score may indicate irrelevant or incomplete responses.
+A low score may indicate irrelevant, incomplete, or unnecessarily verbose responses.
 
+Possible improvements:
+
+Improve prompt instructions.
+Optimize the question-answering process.
+Experiment with different LLMs.
+Encourage concise and focused answers.
+3. Context Precision
 
 Measures the relevance and ranking quality of retrieved documents.
 
-A low score may indicate that FAISS retrieves too many irrelevant documents.
+A low score may indicate that FAISS retrieves too many irrelevant documents or ranks useful documents poorly.
 
-Possible
+Possible improvements:
 
+Experiment with different embedding models.
+Adjust the number of retrieved documents (k).
+Improve document content and structure.
+Experiment with metadata filtering.
+Consider reranking retrieved documents.
+4. Context Recall
+
+Measures whether the retrieved context contains the information required to answer the question.
+
+A low score may indicate that relevant information is missing from the retrieved documents.
+
+Possible improvements:
+
+Improve knowledge base coverage.
+Optimize document representation.
+Experiment with different chunking strategies.
+Increase the number of retrieved documents.
+Test alternative embedding models.
+💡 Possible Improvements
+
+Several enhancements could further improve the performance and scalability of this project:
+
+Hybrid Search: Combine semantic search with keyword-based retrieval.
+Reranking: Use a reranking model to improve document relevance.
+Advanced Embeddings: Experiment with more powerful embedding models.
+Metadata Filtering: Filter documents based on categories or other metadata.
+Conversation Memory: Add conversational context to support multi-turn interactions.
+User Interface: Build a web interface using Streamlit or Gradio.
+Performance Optimization: Cache embeddings and reuse persisted FAISS indexes.
+Expanded Evaluation: Compare different embedding models, retrieval configurations, and LLMs using Ragas.
+🎯 Project Goals
+
+The main goals of this project are:
+
+Understand the fundamentals of Retrieval-Augmented Generation.
+Build a practical RAG application using structured CSV data.
+Explore semantic search and vector databases.
+Integrate external LLM APIs through OpenRouter.
+Evaluate RAG performance using Ragas.
+Identify weaknesses in retrieval and answer generation through quantitative metrics.
+👨‍💻 Author
+
+Mehdi Pour Samimi
+
+GitHub: @mehdi-pour-samimi
+
+⭐ If you find this project useful, consider giving it a star!
